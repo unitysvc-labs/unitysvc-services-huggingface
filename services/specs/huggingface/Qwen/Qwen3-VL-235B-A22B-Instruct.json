@@ -36,7 +36,7 @@
     "pricing_note": "$0.2–$0.21 / $0.88–$1.9 per 1M input/output tokens depending on the provider Hugging Face routes the request to",
     "provider_display_name": "Hugging Face",
     "service_type": "llm",
-    "status": "deprecated",
+    "status": "ready",
     "supports_tools": true
   }
 }
