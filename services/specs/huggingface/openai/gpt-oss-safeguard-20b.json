@@ -17,7 +17,7 @@
       "mode": "chat",
       "object": "model",
       "owned_by": "openai",
-      "parameter_count": 19707494400,
+      "parameter_count": 19110297600,
       "pipeline_tag": "text-generation"
     },
     "display_name": "Openai/Gpt Oss Safeguard 20B",
