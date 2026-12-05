@@ -6,7 +6,7 @@
     ],
     "description": "Gryphe/Mythomax L2 13B language model",
     "details": {
-      "context_length": 8192,
+      "context_length": 4096,
       "litellm_provider": "deepinfra",
       "max_input_tokens": 4096,
       "max_output_tokens": 4096,
@@ -32,7 +32,7 @@
       "price": "0",
       "type": "constant"
     },
-    "pricing_note": "$0.08–$0.3 / $0.11–$0.5 per 1M input/output tokens depending on the provider Hugging Face routes the request to",
+    "pricing_note": "$0.08 / $0.11 per 1M input/output tokens",
     "provider_display_name": "Hugging Face",
     "service_type": "llm",
     "status": "ready",
