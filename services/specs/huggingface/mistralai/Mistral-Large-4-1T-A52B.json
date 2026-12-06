@@ -7,9 +7,6 @@
     "description": "Mistralai/Mistral Large 4 1T A52B language model",
     "details": {
       "context_length": 128000,
-      "metadata_sources": {
-        "context_length": "openrouter"
-      },
       "object": "model",
       "owned_by": "mistralai",
       "parameter_count": null,
