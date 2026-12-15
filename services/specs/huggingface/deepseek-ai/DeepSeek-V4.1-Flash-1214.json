@@ -6,10 +6,15 @@
     ],
     "description": "Deepseek Ai/Deepseek V4.1 Flash 1214 language model",
     "details": {
-      "context_length": null,
+      "context_length": 1048576,
+      "litellm_provider": "baseten",
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 262144,
       "metadata_sources": {
+        "context_length": "litellm",
         "parameter_count": "huggingface_safetensors"
       },
+      "mode": "chat",
       "object": "model",
       "owned_by": "deepseek-ai",
       "parameter_count": 557171343360,
@@ -28,10 +33,10 @@
       "price": "0",
       "type": "constant"
     },
-    "pricing_note": "$0.018–$0.2117 / $0.4–$0.876 per 1M input/output tokens depending on the provider Hugging Face routes the request to",
+    "pricing_note": "$0.036–$0.3 / $0.1–$1.2 per 1M input/output tokens depending on the provider Hugging Face routes the request to",
     "provider_display_name": "Hugging Face",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": false
+    "supports_tools": true
   }
 }

@@ -6,7 +6,7 @@
     ],
     "description": "Qwen/Qwen3.8 Flash Next language model",
     "details": {
-      "context_length": 1000000,
+      "context_length": 262144,
       "metadata_sources": {
         "context_length": "openrouter",
         "parameter_count": "huggingface_safetensors"
