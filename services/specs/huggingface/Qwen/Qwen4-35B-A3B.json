@@ -7,10 +7,14 @@
     "description": "Qwen/Qwen4 35B A3B language model",
     "details": {
       "context_length": 1048576,
+      "litellm_provider": "wandb",
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 1048576,
       "metadata_sources": {
         "context_length": "openrouter",
         "parameter_count": "huggingface_safetensors"
       },
+      "mode": "chat",
       "object": "model",
       "owned_by": "Qwen",
       "parameter_count": 56823261808,
@@ -33,6 +37,6 @@
     "provider_display_name": "Hugging Face",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": false
+    "supports_tools": true
   }
 }
