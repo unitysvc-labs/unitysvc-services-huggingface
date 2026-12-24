@@ -7,9 +7,8 @@
     "description": "Qwen/Qwen4 35B A3B language model",
     "details": {
       "context_length": 1048576,
-      "litellm_provider": "wandb",
+      "litellm_provider": "coreweave",
       "max_input_tokens": 1048576,
-      "max_output_tokens": 1048576,
       "metadata_sources": {
         "context_length": "openrouter",
         "parameter_count": "huggingface_safetensors"

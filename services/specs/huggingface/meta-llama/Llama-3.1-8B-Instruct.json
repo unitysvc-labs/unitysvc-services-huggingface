@@ -7,7 +7,8 @@
     "description": "Meta Llama/Llama 3.1 8B Instruct language model",
     "details": {
       "context_length": 131072,
-      "litellm_provider": "nscale",
+      "litellm_provider": "coreweave",
+      "max_input_tokens": 131072,
       "metadata_sources": {
         "context_length": "openrouter",
         "parameter_count": "huggingface_safetensors"
@@ -35,6 +36,6 @@
     "provider_display_name": "Hugging Face",
     "service_type": "llm",
     "status": "ready",
-    "supports_tools": false
+    "supports_tools": true
   }
 }
