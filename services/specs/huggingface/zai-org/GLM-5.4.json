@@ -1,0 +1,42 @@
+{
+  "parameters": {
+    "api_base_url": "https://router.huggingface.co/v1",
+    "capabilities": [
+      "chat"
+    ],
+    "description": "Zai Org/Glm 5.4 language model",
+    "details": {
+      "context_length": 1048576,
+      "litellm_provider": "friendliai",
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 1048576,
+      "metadata_sources": {
+        "context_length": "litellm",
+        "parameter_count": "huggingface_safetensors"
+      },
+      "mode": "chat",
+      "object": "model",
+      "owned_by": "zai-org",
+      "parameter_count": 751226191872,
+      "pipeline_tag": "text-generation"
+    },
+    "display_name": "Zai Org/Glm 5.4",
+    "env_api_key_name": "HF_TOKEN",
+    "list_price": {
+      "description": "Free (BYOK)",
+      "price": "0",
+      "type": "constant"
+    },
+    "offering_name": "zai-org/GLM-5.4",
+    "payout_price": {
+      "description": "Free (BYOK)",
+      "price": "0",
+      "type": "constant"
+    },
+    "pricing_note": "$1.2–$1.4 / $4–$6.5 per 1M input/output tokens depending on the provider Hugging Face routes the request to",
+    "provider_display_name": "Hugging Face",
+    "service_type": "llm",
+    "status": "ready",
+    "supports_tools": true
+  }
+}
