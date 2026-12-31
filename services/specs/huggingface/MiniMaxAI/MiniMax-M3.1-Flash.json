@@ -17,7 +17,7 @@
       "mode": "chat",
       "object": "model",
       "owned_by": "MiniMaxAI",
-      "parameter_count": 206561083392,
+      "parameter_count": 413122166784,
       "pipeline_tag": "image-text-to-text"
     },
     "display_name": "Minimaxai/Minimax M3.1 Flash",

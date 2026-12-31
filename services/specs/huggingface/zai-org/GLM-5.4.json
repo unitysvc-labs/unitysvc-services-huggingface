@@ -18,7 +18,7 @@
       "object": "model",
       "owned_by": "zai-org",
       "parameter_count": 751226191872,
-      "pipeline_tag": "text-generation"
+      "pipeline_tag": "image-text-to-text"
     },
     "display_name": "Zai Org/Glm 5.4",
     "env_api_key_name": "HF_TOKEN",
@@ -33,7 +33,7 @@
       "price": "0",
       "type": "constant"
     },
-    "pricing_note": "$0.9–$1.4 / $2.4–$6.5 per 1M input/output tokens depending on the provider Hugging Face routes the request to",
+    "pricing_note": "$0.9–$1.4 / $0.9–$6.5 per 1M input/output tokens depending on the provider Hugging Face routes the request to",
     "provider_display_name": "Hugging Face",
     "service_type": "llm",
     "status": "ready",
