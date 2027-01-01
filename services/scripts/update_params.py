@@ -7,6 +7,7 @@ Yields model dictionaries that are rendered using Jinja2 templates.
 Usage: python scripts/update_services.py
 """
 
+import json
 import os
 import sys
 from decimal import Decimal
@@ -17,6 +18,7 @@ import httpx
 
 from unitysvc_sellers.model_data import ModelDataFetcher, ModelDataLookup
 from unitysvc_sellers.params_render import write_params_from_iterator
+from unitysvc_sellers.utils import dump_canonical_json
 
 # Provider Configuration
 PROVIDER_NAME = "huggingface"
@@ -314,10 +316,26 @@ def main():
         sys.exit(1)
 
     source = ModelSource(api_key)
+    # A template produces one service_type, so embedding services name their
+    # own template (templates/embedding/); the rest use templates/.
+    embedding_names: list[str] = []
+
+    def models() -> Iterator[dict]:
+        for model in source.iter_models():
+            if model["service_type"] == "embedding":
+                embedding_names.append(model["service_name"])
+            yield model
+
     write_params_from_iterator(
-        iterator=source.iter_models(),
+        iterator=models(),
         output_dir=SPECS_DIR,
     )
+
+    for name in embedding_names:
+        path = SPECS_DIR / f"{name}.json"
+        data = json.loads(path.read_text())
+        data["template"] = "embedding"
+        path.write_text(dump_canonical_json(data))
 
 
 if __name__ == "__main__":
