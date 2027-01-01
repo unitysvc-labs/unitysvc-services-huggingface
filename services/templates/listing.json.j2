@@ -12,8 +12,8 @@
       "text-classification": "moderate",
       "text-ranking": "rerank",
   } -%}
-{%- set _capability = _pt_capability.get(_pt, "chat") -%}
-{%- set _is_vision = vision_enabled | default(_pt == "image-text-to-text") -%}
+{%- set _capability = _pt_capability[_pt] if _pt in _pt_capability else "chat" -%}
+{%- set _is_vision = vision_enabled if (vision_enabled is defined and vision_enabled is not none) else _pt == "image-text-to-text" -%}
 {%- set _capabilities = ["chat", "image-text-to-text"] if _is_vision else [_capability] -%}
 {%- set _formats = ["openai", "anthropic"] if _capability == "chat" else ["openai"] -%}
 
@@ -42,12 +42,12 @@
     Composed here rather than written into the param file because
     scripts/update_params.py rebuilds list_price on the nightly populate run
     (02:00 UTC) and would drop a hand-edited description within a day.
-    dict(...) overrides only the description, leaving price/type alone, and
+    `merge` overrides only the description, leaving price/type alone, and
     copies rather than mutates — update_params.py hands the SAME dict object
     to list_price and payout_price, and payout_price is seller-facing copy
     that must not pick up the customer-facing pill. #}
 {%- set _rate = (' | usage is billed by ' ~ provider_display_name ~ ' directly at ' ~ pricing_note) if pricing_note else '' %}
-  "list_price": {{ dict(list_price, description='Free ~ BYOK' ~ _rate) | tojson }},
+  "list_price": {{ list_price | merge({"description": 'Free ~ BYOK' ~ _rate}) | tojson }},
 {%- endif %}
 
   "user_access_interfaces": {

@@ -28,7 +28,7 @@
       "text-to-speech": "text-to-speech", "text-to-audio": "text-to-speech",
       "text-to-video": "video-generate", "image-to-video": "video-generate",
   } -%}
-{%- set _cap = _pt_capability.get(_pt, "chat") -%}
+{%- set _cap = _pt_capability[_pt] if _pt in _pt_capability else "chat" -%}
 {%- set is_chat = (_cap == "chat") -%}
 {#- A vision-language model is a chat model that ALSO accepts an image
     alongside the text instruction. That second call has its own defined input
@@ -36,7 +36,7 @@
     `image-text-to-text`, which is also HuggingFace's own task id, so the
     mapping is an identity here. It is declared BESIDE `chat`, never instead
     of it: the same endpoint still holds a plain text conversation. -#}
-{%- set is_vision = vision_enabled | default(_pt == "image-text-to-text") -%}
+{%- set is_vision = vision_enabled if (vision_enabled is defined and vision_enabled is not none) else _pt == "image-text-to-text" -%}
 {%- set _caps = ["chat", "image-text-to-text"] if is_vision else [_cap] -%}
 {#- Marketplace copy (unitysvc/unitysvc#1838): the teaser paragraph now lives
     in the required `summary` field (max 200 chars, shown in the collapsed
@@ -44,8 +44,8 @@
     script emits a one-line brief, so compose the rest here). #}
 {%- set _base = description | default(display_name ~ ' — a ' ~ service_type ~ ' model served by ' ~ provider_display_name, true) %}
 {%- set _dual = ' — callable in both OpenAI and Anthropic API styles through the UnitySVC gateway.' %}
-{%- set _brief = (_base ~ _dual) if ((_base | length) + (_dual | length) < 195) else _base %}
-{%- set _ctx = ' with a ' ~ details.context_length ~ '-token context window' if details.context_length else '' %}
+{%- set _brief = (_base ~ _dual) if ((_base ~ _dual) | length < 195) else _base %}
+{%- set _ctx = ' with a ' ~ details.context_length ~ '-token context window' if details.context_length | default(none) else '' %}
 {%- if is_chat %}
 {%- set _detail = display_name ~ ' is served by ' ~ provider_display_name ~ ' over an OpenAI-compatible API' ~ _ctx ~ '. Requests are proxied through the UnitySVC gateway.' %}
 {%- set _howto = 'Reach it through the UnitySVC gateway with your own ' ~ provider_display_name ~ ' API key (the byok channel). See the code examples for both styles.' %}
@@ -88,8 +88,7 @@
 {%- if is_chat %}
 {#- Merge the dual-dialect formats into the provider's details (R8); the
     llm_translator below exposes the OpenAI upstream in both dialects. #}
-{%- set _details = details.copy() %}
-{%- set _ = _details.update({"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]}) %}
+{%- set _details = details | merge({"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]}) %}
   "details": {{ _details | tojson }},
 {%- else %}
   "details": {{ details | tojson }},
@@ -103,10 +102,10 @@
       "base_url": "{{ api_base_url | replace('/v1', '') }}",
       "api_key": "${ customer_secrets.{{ env_api_key_name }} }",
 {%- if is_chat %}
-      "routing_key": {"model": "{{ upstream_model | default(offering_name) }}"},
+      "routing_key": {"model": "{{ upstream_model | default(offering_name, true) }}"},
       "request_transformer": {"llm_translator": "anthropic_to_openai"}
 {%- else %}
-      "routing_key": {"model": "{{ upstream_model | default(offering_name) }}"}
+      "routing_key": {"model": "{{ upstream_model | default(offering_name, true) }}"}
 {%- endif %}
     }
   }
