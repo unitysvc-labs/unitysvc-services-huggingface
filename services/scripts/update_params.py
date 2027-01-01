@@ -317,7 +317,7 @@ def main():
 
     source = ModelSource(api_key)
     # A template produces one service_type, so embedding services name their
-    # own template (templates/embedding/); the rest use templates/.
+    # own template (templates/huggingface-embedding/); the rest use templates/.
     embedding_names: list[str] = []
 
     def models() -> Iterator[dict]:
@@ -334,7 +334,7 @@ def main():
     for name in embedding_names:
         path = SPECS_DIR / f"{name}.json"
         data = json.loads(path.read_text())
-        data["template"] = "embedding"
+        data["template"] = "huggingface-embedding"
         path.write_text(dump_canonical_json(data))
 
 
